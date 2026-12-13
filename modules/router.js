@@ -1,6 +1,5 @@
-import { notEqual } from 'node:assert';
 import { getAll, getById, create } from './storage.js';
-import { writeFile, readFile } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 
 const indexFile = new URL('../public/index.html', import.meta.url); // HTML file in public
 const styleFile = new URL('../public/style.css', import.meta.url); // CSS file in public
@@ -9,6 +8,8 @@ const appFile = new URL('../public/app.js', import.meta.url); // JS file in publ
 export async function handleRequest(req, res) {
 
     const url = new URL(req.url, 'http://localhost');
+    const parts = url.pathname.split('/');
+    const isBookPath = url.pathname.startsWith('/api/books/') && parts.length === 4 && parts[3] !== '';
 
     if (req.method === 'GET' && url.pathname === '/api/books') { // All-books, fileter by genre part
 
@@ -26,9 +27,8 @@ export async function handleRequest(req, res) {
         res.end(JSON.stringify(books));
         return;
     } else if (req.method === 'GET' && url.pathname.startsWith('/api/books/')) { //Search by id part
-        const parts = url.pathname.split('/');
 
-        if (parts.length === 4 && parts[3] !== '') {
+        if (isBookPath) {
             const book = await getById(parts[3]);
 
             if (!book) {
@@ -67,8 +67,9 @@ export async function handleRequest(req, res) {
                     //–––––POST request - sending new book for the database–––//
     if (req.method === 'POST' && url.pathname === '/api/books') {
         let body = '';
+        req.setEncoding('utf8');
         for await (const chunk of req) {
-            body += chunk.toString('utf8');
+            body += chunk;
         }
 
         let data;
@@ -89,7 +90,33 @@ export async function handleRequest(req, res) {
             res.end(JSON.stringify({error: 'Title must be non empty string'}));
             return;
         }
-        const newBook = await create(data);
+        if (typeof data.author !== 'string' || data.author.trim() === '') {
+            res.writeHead(400, {'Content-type': 'application/json'});
+            res.end(JSON.stringify({error: 'Author must be non empty string'}));
+            return;
+        }
+        if (typeof data.genre !== 'string' || data.genre.trim() === '') {
+            res.writeHead(400, {'Content-type': 'application/json'});
+            res.end(JSON.stringify({error: 'Genre must be non empty string'}));
+            return;
+        }
+        if (!Number.isInteger(data.pages) || data.pages <= 0) {
+            res.writeHead(400, {'Content-type': 'application/json'});
+            res.end(JSON.stringify({error: 'Pages must be a positive integer'}));
+            return;
+        }
+        if (typeof data.available !== 'boolean') {
+            res.writeHead(400, {'Content-type': 'application/json'});
+            res.end(JSON.stringify({error: 'Available must be true or false'}));
+            return;
+        }
+        const newBook = await create({
+            title: data.title.trim(),
+            author: data.author.trim(),
+            genre: data.genre.trim(),
+            pages: data.pages,
+            available: data.available
+        });
 
         res.writeHead(201, {'Content-type': 'application/json'});
         res.end(JSON.stringify(newBook));
@@ -98,8 +125,23 @@ export async function handleRequest(req, res) {
 
     }
 
-    res.writeHead(404, {'Content-type': 'application/json'}); // If nothing found, give error
-    res.end(JSON.stringify({error: 'Not found'}));
+    if (url.pathname === '/api/books' || isBookPath) {
+        res.writeHead(405, {
+            'Content-type': 'application/json',
+            Allow: isBookPath ? 'GET' : 'GET, POST'
+        });
+        res.end(JSON.stringify({error: 'Method not allowed'}));
+        return;
+    }
+
+    if (url.pathname.startsWith('/api')) {
+        res.writeHead(404, {'Content-type': 'application/json'}); // If nothing found, give error
+        res.end(JSON.stringify({error: 'Not found'}));
+        return;
+    }
+
+    res.writeHead(404, {'Content-type': 'text/html; charset=utf-8'});
+    res.end('<!doctype html><html lang="en"><title>Not found</title><h1>Page not found</h1><a href="/">Back to the library</a></html>');
 }
 
 

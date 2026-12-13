@@ -1,6 +1,5 @@
 // Part 1
-import { logMessage } from './modules/logger.js';
-import { getAll, getById, create} from './modules/storage.js';
+import { logRequest } from './modules/logger.js';
 import { handleRequest } from './modules/router.js';
 
 //–––––––––––––Server part–––––––––––––––//
@@ -14,10 +13,25 @@ const port = process.env.PORT || 3000;
 //     res.end('Hello from my server');
 // });
 
-const server = http.createServer(handleRequest);
+const server = http.createServer(async (req, res) => {
+    logRequest(req, res);
+
+    try {
+        await handleRequest(req, res);
+    } catch (error) {
+        console.error(error);
+        if (res.destroyed || res.writableEnded) return;
+        if (res.headersSent) {
+            res.destroy();
+            return;
+        }
+        res.writeHead(500, {'Content-type': 'application/json'});
+        res.end(JSON.stringify({error: 'Internal Server Error'}));
+    }
+});
 
 server.listen(port, () => {
-    console.log(`Server running at ${port}`);
+    console.log(`Server running at http://localhost:${port}`);
 });
 
 

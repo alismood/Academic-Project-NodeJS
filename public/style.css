@@ -28,3 +28,70 @@ a:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 5px;
 }
+
+section {
+    margin-block: 32px;
+}
+
+form, form label {
+    display: grid;
+    gap: 6px;
+}
+
+form {
+    gap: 12px;
+}
+
+.filter-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filter-controls input {
+    flex: 1;
+}
+
+input, button {
+    font: inherit;
+    padding: 7px 10px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+}
+
+button {
+    justify-self: start;
+    background: #252525;
+    color: white;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+form .checkbox {
+    display: flex;
+    align-items: center;
+}
+
+#book-list {
+    padding: 0;
+    list-style: none;
+}
+
+#book-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
+    overflow-wrap: anywhere;
+}
+
+#book-list span {
+    display: block;
+    color: #595959;
+}
+
+[role="status"]:empty {
+    margin: 0;
+}
