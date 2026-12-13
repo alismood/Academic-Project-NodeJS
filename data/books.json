@@ -1,0 +1,82 @@
+[
+  {
+    "id": "1",
+    "title": "The Hobbit",
+    "author": "J. R. R. Tolkien",
+    "genre": "fantasy",
+    "pages": 310,
+    "available": true
+  },
+  {
+    "id": "2",
+    "title": "Dune",
+    "author": "Frank Herbert",
+    "genre": "science fiction",
+    "pages": 412,
+    "available": true
+  },
+  {
+    "id": "3",
+    "title": "1984",
+    "author": "George Orwell",
+    "genre": "dystopian",
+    "pages": 328,
+    "available": false
+  },
+  {
+    "id": "4",
+    "title": "Fahrenheit 451",
+    "author": "Ray Bradbury",
+    "genre": "dystopian",
+    "pages": 194,
+    "available": true
+  },
+  {
+    "id": "5",
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "genre": "romance",
+    "pages": 432,
+    "available": false
+  },
+  {
+    "id": "6",
+    "title": "The Fellowship of the Ring",
+    "author": "J. R. R. Tolkien",
+    "genre": "fantasy",
+    "pages": 423,
+    "available": true
+  },
+  {
+    "id": "7",
+    "title": "The Martian",
+    "author": "Andy Weir",
+    "genre": "science fiction",
+    "pages": 369,
+    "available": true
+  },
+  {
+    "id": "8",
+    "title": "Murder on the Orient Express",
+    "author": "Agatha Christie",
+    "genre": "mystery",
+    "pages": 256,
+    "available": false
+  },
+  {
+    "title": "Dune",
+    "author": "Frank Herbert",
+    "genre": "science fiction",
+    "pages": 412,
+    "available": true,
+    "id": "c7ac3a82-56b7-4a1c-9c3a-1dc9df7be394"
+  },
+  {
+    "title": "The Little Prince",
+    "author": "Antoine de Saint-Exupery",
+    "genre": "fantasy",
+    "pages": 96,
+    "available": false,
+    "id": "93428650-eaaa-46eb-82cd-86bd63f745f7"
+  }
+]
