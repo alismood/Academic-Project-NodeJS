@@ -1,6 +1,7 @@
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import booksRouter from './routes/books.js';
+import externalRouter from './routes/external.js';
 import { logRequest } from './middleware/logger.js';
 import { errorHandler } from './middleware/errors.js';
 import { AppError } from './app-error.js';
@@ -12,6 +13,7 @@ app.set('json spaces', 2);
 app.use(logRequest);
 app.use(express.json());
 app.use('/api/books', booksRouter);
+app.use('/api/external', externalRouter);
 app.use('/api', (req, res, next) => {
     next(new AppError(404, 'API route does not exist.'));
 });
