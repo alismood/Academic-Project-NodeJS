@@ -1,6 +1,26 @@
 import { readFile, writeFile, link, rename, unlink } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
+import { pool } from '../config/db.js'
 
+
+//–––––– Assignment 3 –––––––
+
+export async function findById(id) { // return qerry result with specified ID.
+    const { rows } = await pool.query(
+        `SELECT b.id, b.title, b.author, b.pages, b.available, g.name AS genre
+        FROM books AS b
+        JOIN genres AS g ON g.id = b.genre_id
+        WHERE b.id = $1;`,
+        [id]
+    );
+
+    return rows[0] ?? null;
+}
+
+
+
+
+// –––– Assignment 2 functions: getAll(), changeBooks(), saveBooks() –––––––
 const booksFile = new URL('../data/books.json', import.meta.url);
 let pendingSave = Promise.resolve();
 

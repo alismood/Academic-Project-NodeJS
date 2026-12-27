@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { getAll, changeBooks } from '../repositories/books.js';
+import { getAll, changeBooks, findById } from '../repositories/books.js';
 import { AppError } from '../app-error.js';
 import { bookIssues } from '../validation/bookFields.js';
 
@@ -55,9 +55,25 @@ function checkDuplicate(books, book) {
     }
 }
 
-export async function getBook(id) {
-    const books = await getAll();
-    return books[findBook(books, id)];
+// export async function getBook(id) {
+//     const books = await getAll();
+//     return books[findBook(books, id)];
+// }
+
+//––––––– getBook(id) - uses findById(bookId) funtion from repositories to find book with SQL –––––
+export async function getBook(id) { 
+    if (!/^-?\d+$/.test(id)) { // check optional minus sign, and wether it's intager or not
+        throw new AppError(400, 'Book ID must be an intager');
+    }
+
+    const bookId = Number(id); // Number(id) - conver URL number into number
+    const book = await findById(bookId); // Use SQL to fund book and return converted version
+
+    if (!book) { // another error handle thing
+        throw new AppError(404, `Book with ID ${id} does not exist`);
+    }
+
+    return book
 }
 
 // function rev(name){
