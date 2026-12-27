@@ -4,6 +4,7 @@ import { randomUUID } from 'node:crypto';
 const booksFile = new URL('../data/books.json', import.meta.url);
 let pendingSave = Promise.resolve();
 
+// –––––––– get All ––––––––––– получаешь все данные с json файла и возвращает эррей данных
 export async function getAll() {
     try {
         const text = await readFile(booksFile, 'utf8');
