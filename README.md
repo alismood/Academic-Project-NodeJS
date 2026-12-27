@@ -39,7 +39,7 @@ and 5 records per page. The maximum page size is 100.
 - `routes/` maps HTTP paths to controllers.
 - `controllers/` reads the request and sends a response.
 - `services/` applies the book and query rules.
-- `repositories/` reads and writes `data/books.json` asynchronously.
+- `repositories/` reads and writes book and genre data in PostgreSQL.
 - `middleware/` validates requests, logs them and formats errors.
 - `public/` contains the dashboard.
 

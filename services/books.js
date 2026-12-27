@@ -1,8 +1,6 @@
-import { randomUUID } from 'node:crypto';
-import { getAll, changeBooks, findById, findBooks, createBook, removeBook, saveBook } from '../repositories/books.js';
+import { findById, findBooks, createBook, removeBook, saveBook } from '../repositories/books.js';
 import { AppError } from '../app-error.js';
 import { findGenreId } from '../repositories/genre.js';
-import { bookIssues } from '../validation/bookFields.js';
 
 //––––––––––––––––––––– listBooks()–––––-function
 export async function listBooks(query) {
@@ -33,24 +31,6 @@ export async function listBooks(query) {
         }
     };
 }
-
-function findBook(books, id) {
-    const index = books.findIndex(book => String(book.id) === id);
-    if (index === -1) throw new AppError(404, `Book with ID ${id} does not exist.`);
-    return index;
-}
-
-function sameBook(first, second) {
-    return first.title.toLowerCase() === second.title.toLowerCase() &&
-        first.author.toLowerCase() === second.author.toLowerCase();
-}
-
-function checkDuplicate(books, book) {
-    if (books.some(existing => sameBook(existing, book))) {
-        throw new AppError(409, 'A book with this title and author already exists.');
-    }
-}
-
 
 //––––––– getBook(id) - uses findById(bookId) funtion from repositories to find book with SQL –––––
 export async function getBook(id) { 
