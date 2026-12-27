@@ -205,3 +205,11 @@
 [2026-12-27T14:16:18.252Z] GET /style.css 304 6ms 1154f884-8d99-4c0a-9417-6b6c15ede4ba
 [2026-12-27T14:16:18.258Z] GET /app.js 304 1ms 61e116a1-ec92-4555-88a0-323396b3ed67
 [2026-12-27T14:16:18.265Z] GET /api/books?page=1 304 38ms aab8c5a2-ee3c-49f0-aa9c-3e66ce1c8030
+[2026-12-27T14:18:06.720Z] GET /api/books?search=gjhg&limit=5&page=1 200 17ms e3c9fbea-2614-4254-89f5-e8234046ebea
+[2026-12-27T14:18:11.781Z] GET /api/books 304 2ms ddbf31bf-f9e5-4aa5-89da-5bac240a6b31
+[2026-12-27T14:18:20.479Z] GET /api/books?limit=5&page=1 200 1ms c4abe5a4-161d-48ea-bd41-9b1b531fa802
+[2026-12-27T14:18:23.343Z] GET /api/books?limit=5&page=2 200 3ms 23cd9f52-1990-45a6-aa00-f069b51a1dff
+[2026-12-27T14:18:25.546Z] GET /api/books 304 4ms d5193d4a-675c-4d05-b4d5-00d2d634d74f
+[2026-12-27T14:18:51.550Z] GET /api/books 304 12ms 7aa18e22-01fa-4aa9-9d01-a9d107bbc240
+[2026-12-27T14:18:56.030Z] GET /api/books?limit=20&page=1 200 4ms 0dc64668-11ca-48c6-a8f0-a609be33f149
+[2026-12-27T14:18:57.482Z] GET /api/books 304 2ms e2923089-c937-4fb0-ba25-aa551e2bc45c
