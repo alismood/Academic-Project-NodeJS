@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { getAll, changeBooks, findById, findBooks } from '../repositories/books.js';
+import { getAll, changeBooks, findById, findBooks, createBook, removeBook } from '../repositories/books.js';
 import { AppError } from '../app-error.js';
 import { bookIssues } from '../validation/bookFields.js';
 
@@ -50,10 +50,6 @@ function checkDuplicate(books, book) {
     }
 }
 
-// export async function getBook(id) {
-//     const books = await getAll();
-//     return books[findBook(books, id)];
-// }
 
 //––––––– getBook(id) - uses findById(bookId) funtion from repositories to find book with SQL –––––
 export async function getBook(id) { 
@@ -71,22 +67,16 @@ export async function getBook(id) {
     return book
 }
 
-// function rev(name){
-//     let result = '';
-//     for (let i = name.length - 1; i >= 0; i++){
-//             result += name[i];
-//     }
-//     return result
-// }
+
 //–––––––––Thre main functions addBook(), updateBook(), deleteBook()
-export function addBook(data) {
-    return changeBooks(books => {
-        // data.title = rev(data.title);
-        checkDuplicate(books, data);
-        const book = { id: randomUUID(), ...data };
-        books.push(book);
-        return book;
-    });
+export async function addBook(data) { // –––– Ass.3 changed version –––– sends sql query to create a book ––– 
+    const book = await createBook(data);
+
+    if (!book) {
+        throw new AppError(400, 'Genre does not exist');
+    }
+
+    return book
 }
 
 export function updateBook(id, data, partial) {
@@ -103,8 +93,16 @@ export function updateBook(id, data, partial) {
     });
 }
 
-export function deleteBook(id) {
-    return changeBooks(books => {
-        books.splice(findBook(books, id), 1);
-    });
+export async function deleteBook(id) { // Ass.3 - removes book with sql querry
+    const bookId = Number(id);
+
+    if (id.trim() === '' || !Number.isInteger(bookId)) {
+        throw new AppError(400, 'Book ID must be an integer.'); // pre-Check
+    }
+
+    const deleted = await removeBook(bookId); // Main part
+
+    if (!deleted) {
+        throw new AppError(404, `Book with ID ${id} does not exist.`); // after-check
+    }
 }

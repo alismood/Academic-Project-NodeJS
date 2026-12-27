@@ -34,6 +34,25 @@ export async function findBooks(genre, search) { // search and return books by g
     return rows;
 }
 
+export async function createBook(book){ // Create book
+    const result = await pool.query(
+        `INSERT INTO books (title, author, pages, available, genre_id)
+         SELECT $1, $2, $3, $4, id
+         FROM genres
+         WHERE name = $5
+         RETURNING id, title, author, pages, available,
+        genre_id AS "genreId", $5 AS genre`,
+        [book.title, book.author, book.pages, book.available, book.genre]
+    );
+
+    return result.rows[0] ?? null
+}
+
+export async function removeBook(id){
+    const result = await pool.query(`DELETE FROM books WHERE id = $1`, [id]);
+    return result.rowCount === 1
+
+}
 
 // –––– Assignment 2 functions: getAll(), changeBooks(), saveBooks() –––––––
 const booksFile = new URL('../data/books.json', import.meta.url);
