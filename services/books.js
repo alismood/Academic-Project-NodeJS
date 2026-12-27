@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
-import { getAll, changeBooks, findById, findBooks, createBook, removeBook } from '../repositories/books.js';
+import { getAll, changeBooks, findById, findBooks, createBook, removeBook, saveBook } from '../repositories/books.js';
 import { AppError } from '../app-error.js';
+import { findGenreId } from '../repositories/genre.js';
 import { bookIssues } from '../validation/bookFields.js';
 
 //––––––––––––––––––––– listBooks()–––––-function
@@ -79,18 +80,43 @@ export async function addBook(data) { // –––– Ass.3 changed version –�
     return book
 }
 
-export function updateBook(id, data, partial) {
-    return changeBooks(books => {
-        const index = findBook(books, id);
-        const current = books[index];
-        const updated = partial ? { ...current, ...data } : { id: current.id, ...data };
-        const details = bookIssues(updated);
-        if (details.length) throw new AppError(400, 'Check the book fields.', details);
-        if (!sameBook(current, updated)) checkDuplicate(books, updated);
+// export function updateBook(id, data, partial) {
+//     return changeBooks(books => {
+//         const index = findBook(books, id);
+//         const current = books[index];
+//         const updated = partial ? { ...current, ...data } : { id: current.id, ...data };
+//         const details = bookIssues(updated);
+//         if (details.length) throw new AppError(400, 'Check the book fields.', details);
+//         if (!sameBook(current, updated)) checkDuplicate(books, updated);
 
-        books[index] = updated;
-        return updated;
-    });
+//         books[index] = updated;
+//         return updated;
+//     });
+// }
+export async function updateBook(id, data) { // update book for PATCH
+    const bookId = Number(id);
+
+    if (id.trim() === '' || !Number.isInteger(bookId)) {
+        throw new AppError(400, 'Book ID must be an integer.');
+    }
+
+    let genreId = null;
+
+    if (data.genreId !== undefined || data.genre !== undefined) {
+        genreId = await findGenreId(data.genre, data.genreId);
+
+        if (genreId === null) {
+            throw new AppError(400, 'Genre does not exist.');
+        }
+    } // ^ Pre check
+
+    const book = await saveBook(bookId, data, genreId); // main part of the function
+
+    if (!book) { // after check
+        throw new AppError(404, `Book with ID ${id} does not exist.`);
+    }
+
+    return book;
 }
 
 export async function deleteBook(id) { // Ass.3 - removes book with sql querry
