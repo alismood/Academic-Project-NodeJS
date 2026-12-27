@@ -14,6 +14,7 @@ app.set('json spaces', 2);
 app.use(logRequest);
 app.use(express.json());
 app.use('/api/books', booksRouter);
+app.use('/api/external', externalRouter);
 app.get('/api/genres', async (req, res) => { // Asic3
     const genres = await findGenres();
     res.json(genres);
