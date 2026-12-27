@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { getAll, changeBooks, findById } from '../repositories/books.js';
+import { getAll, changeBooks, findById, findBooks } from '../repositories/books.js';
 import { AppError } from '../app-error.js';
 import { bookIssues } from '../validation/bookFields.js';
 
@@ -8,15 +8,10 @@ export async function listBooks(query) {
     const { genre, search, sort, order, page = '1', limit = '5' } = query;
     const pageNumber = Number(page);
     const pageSize = Number(limit);
-    const term = search?.trim().toLowerCase();
-    let books = await getAll();
+    
+    const books = await findBooks(genre?.trim() || '', search?.trim() || ''); 
 
-    if (genre) books = books.filter(book => book.genre === genre.trim());
-    if (term) {
-        books = books.filter(book =>
-            book.title.toLowerCase().includes(term) || book.author.toLowerCase().includes(term)
-        );
-    }
+
     if (sort || order) {
         const field = sort || 'title';
         const direction = order === 'desc' ? -1 : 1;
@@ -26,7 +21,7 @@ export async function listBooks(query) {
         });
     }
 
-    const start = (pageNumber - 1) * pageSize;
+    const start = (pageNumber - 1) * pageSize; // ––– Pagination –––
     return {
         data: books.slice(start, start + pageSize),
         pagination: {

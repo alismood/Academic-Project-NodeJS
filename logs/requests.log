@@ -107,3 +107,15 @@
 [2026-12-27T10:50:18.421Z] GET /api/books/99999 304 18ms 84d31aed-84a3-4bd7-83c5-e9c0413c8d70
 [2026-12-27T10:50:19.002Z] GET /api/books/3 304 1ms 70720a73-77b1-464f-8737-aaecf0084afe
 [2026-12-27T10:50:20.005Z] GET /api/books/abc 400 4ms 6c800334-b826-40fe-bcf1-b22b5124f6ea
+[2026-12-27T11:23:03.662Z] GET / 304 5ms 1d149042-51fc-4e3f-84c3-aa30aecc010e
+[2026-12-27T11:23:03.667Z] GET /style.css 304 2ms 76f37606-9e96-4f98-bef6-2305c5ba5a93
+[2026-12-27T11:23:03.669Z] GET /app.js 304 0ms 59e45fad-ae84-42aa-bc0b-ad4e866700dd
+[2026-12-27T11:23:03.678Z] GET /api/books?page=1 200 61ms 4e292237-e3a2-455d-b3ca-9be477120fd1
+[2026-12-27T11:23:06.744Z] GET /api/books?genre=fantasy&search=tolkien 200 3ms efab5b30-739b-4144-8ce2-d43b801cabe5
+[2026-12-27T11:32:47.241Z] GET /api/books?genre=fantasy 200 80ms 74c79d00-9ff7-4464-b076-c405bdbbedcd
+[2026-12-27T11:32:53.613Z] GET /api/books 200 4ms bb2d75db-d1cf-4eb8-910e-acc048e1ee0b
+[2026-12-27T11:32:59.353Z] GET /api/books 304 8ms def7412f-cdc2-4179-a50d-f237a33552da
+[2026-12-27T11:33:01.075Z] GET /api/books/3 304 5ms 2096f773-3b17-4d98-9e96-d662895d3a11
+[2026-12-27T11:33:06.819Z] GET /api/books/ 200 4ms 352b851b-75ff-417f-b2b1-cdcd5fcce0a6
+[2026-12-27T11:33:16.462Z] GET /api/books/3 304 1ms 3e6c797d-32fa-43fe-bb62-4c7aff728c5e
+[2026-12-27T11:33:20.455Z] GET /api/books/19 200 2ms 74927fbb-03eb-4e52-b677-e03a98aae0bf

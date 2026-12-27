@@ -17,7 +17,23 @@ export async function findById(id) { // return qerry result with specified ID.
     return rows[0] ?? null;
 }
 
-  
+export async function findBooks(genre, search) { // search and return books by genre
+    const { rows } = await pool.query(
+        `SELECT b.id, b.title, b.author, b.pages, b.available, g.name AS genre
+         FROM books AS b
+         JOIN genres AS g ON g.id = b.genre_id
+         WHERE ($1 = '' OR g.name = $1)
+           AND (
+               $2 = ''
+               OR strpos(lower(b.title), lower($2)) > 0
+               OR strpos(lower(b.author), lower($2)) > 0
+           )
+         ORDER BY b.id`,
+         [genre,search] // "strpos" returns a number greater than zero when the text is found.
+    )
+    return rows;
+}
+
 
 // –––– Assignment 2 functions: getAll(), changeBooks(), saveBooks() –––––––
 const booksFile = new URL('../data/books.json', import.meta.url);
