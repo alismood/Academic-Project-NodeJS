@@ -1,6 +1,7 @@
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import booksRouter from './routes/books.js';
+import externalRouter from './routes/external.js';
 import { logRequest } from './middleware/logger.js';
 import { errorHandler } from './middleware/errors.js';
 import { AppError } from './app-error.js';
