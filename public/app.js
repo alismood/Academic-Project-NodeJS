@@ -1,5 +1,10 @@
 const filterForm = document.querySelector('#filter-form');
 const bookForm = document.querySelector('#book-form');
+const genreSelect = bookForm.elements.genreId;
+const genreStatus = document.querySelector('#genre-status');
+const externalForm = document.querySelector('#external-form');
+const externalStatus = document.querySelector('#external-status');
+const externalTable = document.querySelector('#external-results');
 const list = document.querySelector('#book-list');
 const listStatus = document.querySelector('#list-status');
 const pageStatus = document.querySelector('#page-status');
@@ -15,6 +20,8 @@ let filters = new URLSearchParams();
 let page = 1;
 let editingId = null;
 let latestLoad = 0;
+let latestEdit = 0;
+let latestSearch = 0;
 
 async function request(url, options) {
     const response = await fetch(url, options);
@@ -32,6 +39,24 @@ function addCell(row, text) {
     const cell = row.insertCell();
     cell.textContent = text;
     return cell;
+}
+
+async function loadGenres() {
+    try {
+        const genres = await request('/api/genres');
+        if (genres.length === 0) {
+            genreStatus.textContent = 'No genres are available to select.';
+            return;
+        }
+        for (const genre of genres) {
+            genreSelect.add(new Option(genre.name, genre.id));
+        }
+        genreSelect.disabled = false;
+        saveButton.disabled = false;
+        genreStatus.textContent = '';
+    } catch {
+        genreStatus.textContent = 'Could not load genres. Reload the page to try again.';
+    }
 }
 
 function addAction(cell, label, action) {
@@ -113,13 +138,16 @@ async function showDetails(url) {
 }
 
 async function startEdit(url) {
+    const edit = ++latestEdit;
     formStatus.textContent = 'Loading book…';
     try {
-        const book = await request(url);
+        const [book] = await Promise.all([request(url), genresReady]);
+        if (edit !== latestEdit) return;
         editingId = book.id;
-        for (const field of ['title', 'author', 'genre', 'pages']) {
+        for (const field of ['title', 'author', 'pages']) {
             bookForm.elements[field].value = book[field];
         }
+        genreSelect.value = book.genreId ?? '';
         bookForm.elements.available.checked = book.available;
         formHeading.textContent = 'Edit book';
         saveButton.textContent = 'Save changes';
@@ -127,11 +155,12 @@ async function startEdit(url) {
         formStatus.textContent = '';
         bookForm.elements.title.focus();
     } catch (error) {
-        formStatus.textContent = error.message;
+        if (edit === latestEdit) formStatus.textContent = error.message;
     }
 }
 
 function resetEditor() {
+    latestEdit += 1;
     editingId = null;
     bookForm.reset();
     formHeading.textContent = 'Add a book';
@@ -183,6 +212,7 @@ cancelEdit.addEventListener('click', resetEditor);
 
 bookForm.addEventListener('submit', async event => {
     event.preventDefault();
+    if (saveButton.disabled) return;
     saveButton.disabled = true;
     formStatus.textContent = 'Saving book…';
 
@@ -190,7 +220,7 @@ bookForm.addEventListener('submit', async event => {
     const book = {
         title: fields.get('title'),
         author: fields.get('author'),
-        genre: fields.get('genre'),
+        genreId: Number(fields.get('genreId')),
         pages: Number(fields.get('pages')),
         available: fields.has('available')
     };
@@ -213,4 +243,42 @@ bookForm.addEventListener('submit', async event => {
     }
 });
 
+externalForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const search = ++latestSearch;
+    const query = externalForm.elements.query.value.trim();
+    const rows = externalTable.tBodies[0];
+    rows.replaceChildren();
+    externalTable.hidden = true;
+    if (!query) {
+        externalStatus.textContent = 'Enter a title or author to search.';
+        return;
+    }
+
+    externalStatus.textContent = 'Searching Open Library…';
+    try {
+        const params = new URLSearchParams({ query });
+        const response = await fetch(`/api/external?${params}`);
+        if (!response.ok && response.status !== 404) throw new Error();
+        const data = await response.json();
+        if (search !== latestSearch) return;
+
+        if (response.status === 404 || data.length === 0) {
+            externalStatus.textContent = data.message || 'No matching books found.';
+            return;
+        }
+        for (const book of data) {
+            const row = rows.insertRow();
+            addCell(row, book.title);
+            addCell(row, book.author);
+            addCell(row, book.firstPublishYear ?? 'Unknown');
+        }
+        externalTable.hidden = false;
+        externalStatus.textContent = `${data.length} ${data.length === 1 ? 'book' : 'books'} found.`;
+    } catch {
+        if (search === latestSearch) externalStatus.textContent = 'External book search failed. Please try again.';
+    }
+});
+
+const genresReady = loadGenres();
 loadBooks();

@@ -147,6 +147,10 @@ td.unavailable { color: #785628; }
 
 [role="status"]:empty { margin: 0; }
 #book-form { display: grid; gap: 12px; }
+.external-search { grid-column: 1 / -1; }
+#external-form { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; }
+#external-form label { flex: 1 1 14rem; max-width: 28rem; }
+#external-results { min-width: 0; overflow-wrap: anywhere; }
 .checkbox { display: flex; align-items: center; gap: 6px; }
 dialog { width: min(455px, 100% - 32px); }
 dialog::backdrop { background: rgb(16 32 50 / 45%); }
@@ -162,7 +166,7 @@ dd { margin: 0; overflow-wrap: anywhere; }
 main:not(.dashboard) { margin: 32px; }
 
 @media (max-width: 920px) {
-    .dashboard { grid-template-columns: 1fr; }
+    .dashboard { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 620px) {
