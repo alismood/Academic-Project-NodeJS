@@ -1,0 +1,94 @@
+[2026-12-14T05:49:32.309Z] GET / 200 4ms
+[2026-12-14T05:49:32.320Z] GET /style.css 200 1ms
+[2026-12-14T05:49:32.322Z] GET /app.js 200 0ms
+[2026-12-14T05:49:32.333Z] GET /api/books 200 1ms
+[2026-12-14T05:49:46.994Z] GET /api/books 200 1ms
+[2026-12-14T05:50:31.544Z] POST /api/books 201 4ms
+[2026-12-14T05:50:31.552Z] GET /api/books 200 1ms
+[2026-12-14T09:09:16.273Z] GET / 200 3ms
+[2026-12-14T09:09:16.454Z] GET /style.css 200 0ms
+[2026-12-14T09:09:16.455Z] GET /app.js 200 1ms
+[2026-12-14T09:09:16.462Z] GET /api/books 200 1ms
+[2026-12-14T09:09:41.329Z] GET /api/books?genre=Psychology 200 1ms
+[2026-12-14T09:09:46.612Z] GET /api/books?genre=fantasy 200 1ms
+[2026-12-14T10:18:11.214Z] GET / 200 2ms
+[2026-12-14T10:18:11.420Z] GET /style.css 200 4ms
+[2026-12-14T10:18:11.425Z] GET /app.js 200 2ms
+[2026-12-14T10:18:11.433Z] GET /api/books 200 2ms
+[2026-12-14T10:18:18.197Z] GET /api/books 200 1ms
+[2026-12-14T10:18:56.486Z] POST /api/books 201 4ms
+[2026-12-14T10:18:56.494Z] GET /api/books 200 1ms
+[2026-12-14T10:19:10.870Z] GET /api/books?genre=fantsy 200 1ms
+[2026-12-14T10:19:13.838Z] GET /api/books?genre=fantasy 200 1ms
+[2026-12-14T10:20:19.788Z] GET /api/books 200 0ms
+[2026-12-14T10:20:21.201Z] GET /api/books 200 0ms
+[2026-12-14T10:20:27.462Z] GET /api/books/3 200 0ms
+[2026-12-14T10:20:40.682Z] GET /api/books/1 200 1ms
+[2026-12-14T10:20:41.474Z] GET /api/books/100 404 1ms
+[2026-12-14T10:25:58.305Z] GET / 200 1ms
+[2026-12-14T10:25:58.307Z] GET /style.css 200 1ms
+[2026-12-14T10:25:58.506Z] GET /app.js 200 2ms
+[2026-12-14T10:25:58.514Z] GET /api/books 200 1ms
+[2026-12-22T04:41:32.473Z] GET / 200 5ms 4c4c52cf-e010-4b2c-8aa3-9602adfcce26
+[2026-12-22T04:41:32.532Z] GET /style.css 200 1ms 9f6c2721-9a18-4868-b578-8edd6355fff5
+[2026-12-22T04:41:32.533Z] GET /app.js 200 1ms 7772b3f3-9e5b-48ba-bfb9-2a11640229eb
+[2026-12-22T04:41:32.539Z] GET /api/books?page=1 200 2ms fce8e9f1-d1c3-420f-b9b9-dee6405eaaa7
+[2026-12-22T04:41:32.990Z] GET /favicon.ico 404 2ms ddb38bdc-6d59-4a3b-95a4-df3b9e34d551
+[2026-12-22T04:59:25.030Z] GET / 200 2ms 9f759708-8e9e-4a3c-b391-7d69354f8e55
+[2026-12-22T04:59:25.039Z] GET /style.css 200 3ms ee821b08-d54e-4b7c-9442-3b0016c87c12
+[2026-12-22T04:59:25.040Z] GET /app.js 200 2ms 47f9cc07-c4b2-4ef2-bf3a-ff21b468d989
+[2026-12-22T04:59:25.052Z] GET /api/books?page=1 200 5ms ed3362f8-8e9b-4db3-9631-acbe9a7dbf80
+[2026-12-22T04:59:25.125Z] GET /favicon.ico 404 1ms c5e52d3d-a246-4f02-b75b-872c856a7011
+[2026-12-22T04:59:28.440Z] GET /api/books/1 200 2ms 67446a35-f06d-4310-864c-8ecd66fbad80
+[2026-12-22T04:59:36.706Z] GET /api/books/1 304 2ms e9c687cd-201b-4f46-9784-1fb8e80bed2a
+[2026-12-22T07:21:59.182Z] GET /api/books 200 8ms 0645712f-f75f-49f6-9ccd-32aa6fcd25de
+[2026-12-22T07:22:12.658Z] GET /api/book 404 2ms bf8b23c4-950f-42c5-9327-65605a0b0beb
+[2026-12-22T07:22:18.335Z] GET /api/books/3 200 1ms b1740fbe-f3f5-49dd-9dbf-469d3d41ca2b
+[2026-12-22T07:22:18.772Z] GET /api/books/1 200 1ms 58616430-8c0e-457f-beda-1b878ca05879
+[2026-12-22T07:22:19.758Z] GET /api/books/2 200 1ms ccf7bc04-db65-4fcb-8af3-8a0fb2a8322a
+[2026-12-22T07:22:34.743Z] GET /api/books/?genre=%22fantasy%22 200 2ms a7e02af4-d3ec-43f8-b616-19a5419cf0ef
+[2026-12-22T07:22:45.729Z] GET /api/books/?genre=fantasy 200 0ms 67bc66ab-8128-43ca-b5ba-9421123fcf0c
+[2026-12-22T07:22:56.461Z] GET / 304 4ms c80a864e-439f-4d92-b0ca-dd8d3d7a4fc4
+[2026-12-22T07:22:56.466Z] GET /app.js 304 1ms 26066298-29cf-4782-9c75-90418d00fe04
+[2026-12-22T07:22:56.467Z] GET /style.css 304 0ms c710914b-002c-4727-84f1-3d60661c0f45
+[2026-12-22T07:22:56.476Z] GET /api/books?page=1 304 1ms ea11c5b0-326d-49d0-92e0-48754b2dcef3
+[2026-12-22T07:23:09.008Z] GET /api/books?genre=fantasy&limit=5&page=1 200 2ms 36edfdc4-dfcc-4d6c-9283-b7b394756507
+[2026-12-22T09:39:42.865Z] GET /api/books?genre=fantasy&limit=20&page=1 200 11ms 6b1c071b-2b91-4f38-a9c7-7c769db020b8
+[2026-12-22T09:40:13.917Z] GET /api/books?search=48&limit=20&page=1 200 3ms 93682b88-6c4c-43ce-8ad9-2b6263fef649
+[2026-12-22T09:40:28.601Z] GET /api/books?limit=5&page=1 200 1ms fb23afa6-cb5f-472b-8ec4-af5d64844276
+[2026-12-22T09:40:32.547Z] GET /api/books?limit=20&page=1 200 1ms 5b9bee53-2128-4b30-a96f-6ceba264797b
+[2026-12-22T10:33:56.129Z] GET /api/books?limit=10&page=1 200 3ms 3b84d458-aaab-4b14-b97e-1f501b3ae137
+[2026-12-22T10:33:57.122Z] GET /api/books?limit=10&page=1 304 2ms 6ba18bb2-db82-41cd-aec1-51e1b4d4297c
+[2026-12-22T10:33:59.340Z] GET /api/books?limit=10&page=2 200 1ms c66e70a4-c4cc-4c3a-9b47-09330ea58672
+[2026-12-22T10:34:00.221Z] GET /api/books?limit=10&page=3 200 2ms 84a51e1b-39e8-4895-8c02-e9e8ee38ddb3
+[2026-12-22T10:34:01.155Z] GET /api/books?limit=10&page=2 304 2ms 57600a68-6341-496a-967b-1d3a2920f063
+[2026-12-22T10:34:02.605Z] GET /api/books?limit=10&page=1 304 1ms b67824e0-c459-47fc-bf99-a94fd9dcb94e
+[2026-12-22T10:34:07.407Z] GET /api/books?genre=fantasy&limit=10&page=1 200 1ms 73a530f5-23b7-4796-9b29-09aae59f1832
+[2026-12-22T10:36:26.026Z] POST /api/books 201 21ms 87660218-61f0-4494-9f68-86f1fbaf9ccf
+[2026-12-22T10:36:26.051Z] GET /api/books?genre=fantasy&limit=10&page=1 304 0ms aa611164-cef5-4559-a700-06c48dfe2018
+[2026-12-22T10:36:34.399Z] GET /api/books?search=fkd&genre=fantasy&limit=10&page=1 200 1ms 13a0be7f-d8a3-4106-9083-89aac7a64eee
+[2026-12-22T10:36:36.990Z] GET /api/books?search=fkd&genre=fantasy&limit=10&page=1 304 1ms 5f08a9dc-f245-4cda-9e19-eb569bccbeef
+[2026-12-22T10:36:41.983Z] GET / 200 11ms 2003aa19-b650-462b-88e3-d66eb4431755
+[2026-12-22T10:36:42.154Z] GET /style.css 304 1ms 26fece41-2e96-4cc3-ac55-75372bffe860
+[2026-12-22T10:36:42.155Z] GET /app.js 304 0ms 22bc6a2c-084b-484f-a1c6-b2f75bb29850
+[2026-12-22T10:36:42.158Z] GET /api/books?page=1 200 0ms 43706dfc-1687-4a5e-b1f5-7ca85b31e9f8
+[2026-12-22T10:36:45.427Z] GET /api/books?search=fkd&limit=5&page=1 200 1ms 8ecdf49d-cf9a-4729-a8b4-277e3f676012
+[2026-12-22T10:46:39.938Z] GET / 200 14ms 834fc9ca-2e1b-47a2-b5a0-50c24e5babd5
+[2026-12-22T10:46:40.114Z] GET /app.js 304 1ms f46ff57e-b10a-4432-8b5f-3e88245e3042
+[2026-12-22T10:46:40.116Z] GET /style.css 304 0ms 19f38403-f0f5-495c-9a1e-61fbb4116178
+[2026-12-22T10:46:40.118Z] GET /api/books?page=1 200 3ms 7cbe9abb-8374-4e60-8fe7-1c91694b9b86
+[2026-12-22T10:46:57.135Z] POST /api/books 500 1974ms be703fb0-affc-40e3-b35d-30ea7eb1ea7a
+[2026-12-22T10:47:38.510Z] GET / 200 11ms 79c503b3-7ff3-489a-b84f-274d4e8683fd
+[2026-12-22T10:47:38.526Z] GET /style.css 304 1ms 609b9d0c-f3c9-461b-b529-30c085137b82
+[2026-12-22T10:47:38.528Z] GET /app.js 304 1ms 6c8b48ca-bc91-4f0e-a488-358cadebb00e
+[2026-12-22T10:47:38.534Z] GET /api/books?page=1 200 4ms 22bbf7c6-ef51-426c-a3bf-6da0ef1a7020
+[2026-12-22T10:47:49.518Z] POST /api/books 500 1974ms b85b61fc-da55-4d93-b6af-0b78559cb5d7
+[2026-12-22T10:47:58.058Z] GET /api/books?search=1234567&limit=5&page=1 200 2ms d4287c23-fa68-4b76-a2d2-5a5b30d4fe9f
+[2026-12-22T10:48:09.107Z] GET / 200 10ms e158e549-86eb-4dd1-a14f-e9884a320225
+[2026-12-22T10:48:09.122Z] GET /style.css 304 1ms f8850a8f-7199-438a-809e-a3945c34d535
+[2026-12-22T10:48:09.124Z] GET /app.js 304 1ms df4bc46e-af1c-4bc5-b5a1-1c60abb3f742
+[2026-12-22T10:48:09.130Z] GET /api/books?page=1 200 3ms a0b79459-b7cf-460b-b16b-2a06624bfeb7
+[2026-12-22T10:48:16.417Z] POST /api/books 201 14ms fd4929fe-cce5-4470-97bf-ab1338aa3b30
+[2026-12-22T10:48:16.435Z] GET /api/books?page=1 200 1ms 020e7eef-5f0f-4d41-8551-b308d24947f8
+[2026-12-22T10:48:22.957Z] GET /api/books?search=765&limit=5&page=1 200 2ms 0fa593e6-0542-431a-ad76-6c8246fbeb0a
+[2026-12-22T10:48:25.851Z] GET /api/books?search=1234&limit=5&page=1 200 1ms 5ba0f241-5389-4b51-a44a-cb07b4a79f75

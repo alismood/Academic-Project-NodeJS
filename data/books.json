@@ -78,5 +78,133 @@
     "pages": 96,
     "available": false,
     "id": "93428650-eaaa-46eb-82cd-86bd63f745f7"
+  },
+  {
+    "title": "48 laws of power",
+    "author": "Robert Green",
+    "genre": "Psychology",
+    "pages": 380,
+    "available": false,
+    "id": "5ca9bd8d-84d5-496b-8146-0e91f2ab2f4b"
+  },
+  {
+    "title": "dfkjskdf",
+    "author": "kfjdkf",
+    "genre": "kfdjdk",
+    "pages": 340,
+    "available": true,
+    "id": "5d747ad9-9f1e-4670-b414-7ce2b0f05cd2"
+  },
+  {
+    "id": "9",
+    "title": "The Two Towers",
+    "author": "J. R. R. Tolkien",
+    "genre": "fantasy",
+    "pages": 352,
+    "available": false
+  },
+  {
+    "id": "10",
+    "title": "The Return of the King",
+    "author": "J. R. R. Tolkien",
+    "genre": "fantasy",
+    "pages": 416,
+    "available": true
+  },
+  {
+    "id": "11",
+    "title": "A Wizard of Earthsea",
+    "author": "Ursula K. Le Guin",
+    "genre": "fantasy",
+    "pages": 183,
+    "available": true
+  },
+  {
+    "id": "12",
+    "title": "The Tombs of Atuan",
+    "author": "Ursula K. Le Guin",
+    "genre": "fantasy",
+    "pages": 163,
+    "available": false
+  },
+  {
+    "id": "13",
+    "title": "The Left Hand of Darkness",
+    "author": "Ursula K. Le Guin",
+    "genre": "science fiction",
+    "pages": 304,
+    "available": true
+  },
+  {
+    "id": "14",
+    "title": "Project Hail Mary",
+    "author": "Andy Weir",
+    "genre": "science fiction",
+    "pages": 496,
+    "available": true
+  },
+  {
+    "id": "15",
+    "title": "The Murder of Roger Ackroyd",
+    "author": "Agatha Christie",
+    "genre": "mystery",
+    "pages": 288,
+    "available": true
+  },
+  {
+    "id": "16",
+    "title": "Death on the Nile",
+    "author": "Agatha Christie",
+    "genre": "mystery",
+    "pages": 352,
+    "available": false
+  },
+  {
+    "id": "17",
+    "title": "And Then There Were None",
+    "author": "Agatha Christie",
+    "genre": "mystery",
+    "pages": 264,
+    "available": true
+  },
+  {
+    "id": "18",
+    "title": "The Hound of the Baskervilles",
+    "author": "Arthur Conan Doyle",
+    "genre": "mystery",
+    "pages": 256,
+    "available": true
+  },
+  {
+    "id": "19",
+    "title": "The Handmaid's Tale",
+    "author": "Margaret Atwood",
+    "genre": "dystopian",
+    "pages": 311,
+    "available": true
+  },
+  {
+    "id": "20",
+    "title": "Persuasion",
+    "author": "Jane Austen",
+    "genre": "romance",
+    "pages": 272,
+    "available": false
+  },
+  {
+    "id": "94bc9611-a82b-467e-8974-8329405a8a98",
+    "title": "fkdjkfj",
+    "author": "fkjdkjf",
+    "genre": "fjdkfj",
+    "pages": 200,
+    "available": true
+  },
+  {
+    "id": "2844ba34-d668-4a7d-9710-152f93fbb0d2",
+    "title": "1234567",
+    "author": "bro",
+    "genre": "bro",
+    "pages": 200,
+    "available": true
   }
 ]
